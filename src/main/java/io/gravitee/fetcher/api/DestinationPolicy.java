@@ -35,4 +35,14 @@ public interface DestinationPolicy {
      * @throws FetcherException when the host cannot be resolved
      */
     InetAddress resolve(URI destination) throws FetcherException;
+
+    /**
+     * Checks a destination against the node's rules without returning an address, for a fetcher that does not connect
+     * to it directly, such as one going through a proxy that resolves the host itself. The host is resolved only when
+     * the rules need its addresses.
+     *
+     * @param destination an absolute URI, the configured one or a redirect target
+     * @throws DestinationForbiddenException when the node's rules refuse the destination
+     */
+    void check(URI destination) throws FetcherException;
 }
